@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MITRA AI - Your skills buddy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <nav class="sidebar" aria-label="Main">
+    <div class="logo">MITRA<span>AI</span></div>
+    <button class="nav-item active" data-page="home"><i>🏠</i><b>Home</b></button>
+    <button class="nav-item" data-page="chat"><i>💬</i><b>Talk</b></button>
+    <button class="nav-item" data-page="plan"><i>🎯</i><b>My plan</b></button>
+    <div class="side-foot">
+      <select id="langSelect" aria-label="Language">
+        <option value="en-IN">English</option>
+        <option value="hi-IN">हिन्दी</option>
+        <option value="te-IN">తెలుగు</option>
+      </select>
+      <button id="themeBtn" aria-label="Switch light or dark theme">🌙</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page active" id="homePage">
+      <h1>Hey, I'm MITRA 👋</h1>
+      <p class="lead">Tell me what you studied and what you can do. I'll find courses and work that fit you. Just talk, no typing needed.</p>
+      <button class="orb" id="homeMic" aria-label="Start talking"><span>🎙️</span></button>
+      <p class="hint">Tap the mic to start</p>
+      <div class="cards">
+        <div class="card"><h3>Speak your language</h3><p>English, Hindi and Telugu.</p></div>
+        <div class="card"><h3>Know your level</h3><p>See where you stand on the NSQF.</p></div>
+        <div class="card"><h3>Get clear picks</h3><p>Every course comes with a match score and a reason.</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="chatPage">
+      <header class="bar">
+        <h2>Talk to MITRA</h2>
+        <div>
+          <button id="voiceBtn" class="ghost" aria-pressed="true">🔊 Voice on</button>
+          <button class="new-chat ghost">New chat</button>
+        </div>
+      </header>
+      <div id="chatBox" class="chat" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <div class="inputbar">
+        <button id="micButton" aria-label="Speak">🎙️</button>
+        <input id="userInput" type="text" placeholder="Type here, or tap the mic" autocomplete="off">
+        <button id="sendButton" aria-label="Send">➤</button>
+      </div>
+    </section>
+
+    <section class="page" id="planPage">
+      <header class="bar"><h2>My plan</h2><button id="downloadBtn" class="ghost" hidden>Download plan</button></header>
+      <div id="planBox"><p class="empty">No plan yet. Talk to MITRA for a minute and your picks will show up here.</p></div>
+    </section>
+  </main>
+</div>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
